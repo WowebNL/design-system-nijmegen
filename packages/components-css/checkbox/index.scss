@@ -1,0 +1,164 @@
+/* stylelint-disable custom-property-pattern, no-descending-specificity */
+
+@import "~@utrecht/focus-ring-css/src/mixin";
+
+.nijmegen-checkbox {
+  appearance: none;
+  background-color: var(--utrecht-checkbox-background-color);
+  block-size: var(--utrecht-checkbox-size);
+  border-color: var(--utrecht-checkbox-border-color);
+  border-radius: var(--utrecht-checkbox-border-radius);
+  border-style: solid;
+  border-width: var(--utrecht-checkbox-border-width);
+  box-sizing: border-box;
+  cursor: var(--utrecht-action-activate-cursor, revert);
+  display: inline-grid;
+  inline-size: var(--utrecht-checkbox-size);
+  margin-block-start: var(--utrecht-checkbox-margin-block-start);
+  margin-inline-end: var(--utrecht-checkbox-margin-inline-end);
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  place-content: center;
+  print-color-adjust: exact;
+  vertical-align: top;
+
+  &::before {
+    background-color: currentColor;
+    block-size: var(--utrecht-checkbox-icon-size);
+    inline-size: var(--utrecht-checkbox-icon-size);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 100%;
+
+    @media (forced-colors: active) {
+      background-color: canvastext;
+    }
+  }
+
+  &:hover,
+  &--hover {
+    background-color: var(--utrecht-checkbox-hover-background-color);
+    border-color: var(--utrecht-checkbox-hover-border-color);
+    border-width: var(--utrecht-checkbox-hover-border-width);
+  }
+
+  &:focus-visible,
+  &--focus-visible {
+    @include utrecht-focus-ring;
+
+    background-color: var(--utrecht-checkbox-focus-background-color);
+    border-color: var(--utrecht-checkbox-focus-border-color);
+    border-width: var(--utrecht-checkbox-focus-border-width);
+  }
+
+  &[aria-invalid="true"],
+  &--invalid {
+    background-color: var(--utrecht-checkbox-invalid-background-color);
+    border-color: var(--utrecht-checkbox-invalid-border-color);
+    border-width: var(--utrecht-checkbox-invalid-border-width);
+  }
+
+  &:active,
+  &--active {
+    background-color: var(--utrecht-checkbox-active-background-color);
+    border-color: var(--utrecht-checkbox-active-border-color);
+    border-width: var(--utrecht-checkbox-active-border-width);
+  }
+
+  &:disabled,
+  &--disabled {
+    background-color: var(--utrecht-checkbox-disabled-background-color);
+    border-color: var(--utrecht-checkbox-disabled-border-color);
+    border-width: var(--utrecht-checkbox-border-width);
+    cursor: var(--utrecht-action-disabled-cursor, not-allowed);
+  }
+
+  &:checked {
+    background-color: var(--utrecht-checkbox-checked-background-color);
+    border-color: var(--utrecht-checkbox-checked-border-color);
+    border-width: var(--utrecht-checkbox-checked-border-width);
+    color: var(--utrecht-checkbox-checked-color);
+
+    &::before {
+      content: "";
+      mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>');
+    }
+
+    &:hover,
+    &.nijmegen-checkbox--hover {
+      background-color: var(--todo-checkbox-checked-hover-background-color);
+      border-color: var(--todo-checkbox-checked-hover-border-color);
+      border-width: var(--todo-checkbox-checked-hover-border-width);
+      color: var(--todo-checkbox-checked-hover-color);
+    }
+
+    &:focus-visible,
+    &.nijmegen-checkbox--focus-visible {
+      background-color: var(--todo-checkbox-checked-focus-visible-background-color);
+      border-color: var(--todo-checkbox-checked-focus-visible-border-color);
+      border-width: var(--todo-checkbox-checked-focus-visible-border-width);
+      color: var(--todo-checkbox-checked-focus-visible-color);
+    }
+
+    &:active,
+    &.nijmegen-checkbox--active {
+      background-color: var(--todo-checkbox-checked-active-background-color);
+      border-color: var(--todo-checkbox-checked-active-border-color);
+      border-width: var(--todo-checkbox-checked-active-border-width);
+      color: var(--todo-checkbox-checked-active-color);
+    }
+
+    &:disabled,
+    &.nijmegen-checkbox--disabled {
+      background-color: var(--todo-checkbox-checked-disabled-background-color);
+      border-color: var(--todo-checkbox-checked-disabled-border-color);
+      border-width: var(--utrecht-checkbox-checked-border-width);
+      color: var(--todo-checkbox-checked-disabled-color);
+    }
+  }
+
+  &:indeterminate {
+    background-color: var(--utrecht-checkbox-indeterminate-background-color);
+    border-color: var(--utrecht-checkbox-indeterminate-border-color);
+    border-width: var(--utrecht-checkbox-indeterminate-border-width);
+    color: var(--utrecht-checkbox-indeterminate-color);
+
+    &::before {
+      content: "";
+      mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /></svg>');
+    }
+
+    &:hover,
+    &.nijmegen-checkbox--hover {
+      background-color: var(--todo-checkbox-indeterminate-hover-background-color);
+      border-color: var(--todo-checkbox-indeterminate-hover-border-color);
+      border-width: var(--todo-checkbox-indeterminate-hover-border-width);
+      color: var(--todo-checkbox-indeterminate-hover-color);
+    }
+
+    &:focus-visible,
+    &.nijmegen-checkbox--focus-visible {
+      background-color: var(--todo-checkbox-indeterminate-focus-visible-background-color);
+      border-color: var(--todo-checkbox-indeterminate-focus-visible-border-color);
+      border-width: var(--todo-checkbox-indeterminate-focus-visible-border-width);
+      color: var(--todo-checkbox-indeterminate-focus-visible-color);
+    }
+
+    &:active,
+    &.nijmegen-checkbox--active {
+      background-color: var(--todo-checkbox-indeterminate-active-background-color);
+      border-color: var(--todo-checkbox-indeterminate-active-border-color);
+      border-width: var(--todo-checkbox-indeterminate-active-border-width);
+      color: var(--todo-checkbox-indeterminate-active-color);
+    }
+
+    &:disabled,
+    &.nijmegen-checkbox--disabled {
+      background-color: var(--todo-checkbox-indeterminate-disabled-background-color);
+      border-color: var(--todo-checkbox-indeterminate-disabled-border-color);
+      border-width: var(--utrecht-checkbox-indeterminate-border-width);
+      color: var(--todo-checkbox-indeterminate-disabled-color);
+    }
+  }
+}
+/* stylelint-enable custom-property-pattern, no-descending-specificity */
